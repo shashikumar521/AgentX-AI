@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { History, Search, Trash2, X } from 'lucide-react';
 import type { ExecutionRecord, NavPage } from '../types';
 
@@ -15,11 +16,30 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
   onDeleteExecution,
   onNavigate,
 }) => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [activeFilter, setActiveFilter] = useState<'all' | 'Successful' | 'Failed' | 'Running'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [forceEmpty, setForceEmpty] = useState(false);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [inspectItem, setInspectItem] = useState<ExecutionRecord | null>(null);
+
+  const inspectParam = searchParams.get('inspect');
+  useEffect(() => {
+    if (!inspectParam) return;
+    const match = records.find((r) => r.id === inspectParam);
+    if (match) {
+      setInspectItem(match);
+    }
+  }, [inspectParam, records]);
+
+  const closeInspector = () => {
+    setInspectItem(null);
+    if (searchParams.has('inspect')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('inspect');
+      setSearchParams(next, { replace: true });
+    }
+  };
 
   const filtered = forceEmpty
     ? []
@@ -274,7 +294,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => setInspectItem(null)}
+                onClick={closeInspector}
                 aria-label="Close execution details"
                 className="w-8 h-8 rounded bg-surface-elevated text-on-surface-muted hover:text-on-surface flex items-center justify-center cursor-pointer"
               >
@@ -324,7 +344,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                 type="button"
                 onClick={() => {
                   const convId = inspectItem.conversationId;
-                  setInspectItem(null);
+                  closeInspector();
                   onOpenConversation(convId);
                 }}
                 className="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent cursor-pointer"

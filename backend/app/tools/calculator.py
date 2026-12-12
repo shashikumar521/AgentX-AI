@@ -48,7 +48,9 @@ def _normalize_expression(raw: str) -> str:
     if len(expr) > _MAX_EXPR_LENGTH:
         raise CalculationError("Expression exceeds maximum allowed length (500 characters).")
 
-    expr = expr.replace(",", "").replace("×", "*").replace("÷", "/").replace("^", "**")
+    # Strip thousands-separator commas (e.g. 1,450,935) without breaking round(x, 2) argument commas
+    expr = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", expr)
+    expr = expr.replace("×", "*").replace("÷", "/").replace("^", "**")
     # Convert unicode square root √(x) or √x into sqrt(...)
     expr = re.sub(r"√\s*\(", "sqrt(", expr)
     expr = re.sub(r"√\s*([0-9]+(?:\.[0-9]+)?)", r"sqrt(\1)", expr)
@@ -129,6 +131,7 @@ def _eval_ast_node(node: ast.AST) -> float:
                 raise CalculationError("round() expects 1 or 2 numeric arguments.")
             val = _eval_ast_node(node.args[0])
             digits = int(_eval_ast_node(node.args[1])) if len(node.args) == 2 else 0
+            digits = max(-15, min(15, digits))
             return float(fn(val, digits))
 
     raise CalculationError("Unsupported syntax or operation in mathematical expression.")

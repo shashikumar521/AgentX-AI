@@ -2,44 +2,54 @@
 
 **Think Beyond. Execute Smarter.**
 
-AgentX AI is an autonomous tool-using AI agent web application built for internship evaluation and submitted at [github.com/shashikumar521/AgentX-AI](https://github.com/shashikumar521/AgentX-AI). Unlike a standard single-turn chatbot, AgentX AI orchestrates a **LangGraph `StateGraph`** backed by **Groq** tool-calling models to decide when tools are required, execute multi-step workflows across **Tavily Web Search**, a **safe AST Calculator**, and an **isolated Python Code Executor**, log every step transparently, and recover cleanly from tool errors.
+**Repository:** [https://github.com/shashikumar521/AgentX-AI](https://github.com/shashikumar521/AgentX-AI)  
+**Topics:** `langchain` · `langgraph` · `ai-agent` · `generative-ai` · `groq` · `tavily` · `fastapi` · `react` · `typescript` · `python`
+
+AgentX AI is an autonomous tool-using AI agent web application built for internship evaluation. Unlike a standard chatbot that guesses answers in a single pass, AgentX AI orchestrates a **LangGraph `StateGraph`** backed by **Groq** tool-calling models (`ChatGroq`) to decide when tools are necessary, chain multi-step executions across **Tavily Web Search**, a **safe AST Calculator**, and a **restricted Python Code Executor**, log every step transparently, and handle tool errors gracefully.
+
+---
+
+## Documentation Index
+
+- **[System & Project Requirements](docs/requirements.md)** — Hardware, software, backend/frontend packages, environment variables, functional & non-functional requirements, and system limitations.
+- **[Architecture Guide](docs/architecture.md)** — LangGraph execution loop, tool safety boundaries, 4-table database schema, and error handling design.
+- **[Execution Examples & Traces](docs/example-executions.md)** — Verified tool outputs alongside clearly labeled illustrative multi-step agent traces.
+- **[Screenshots Directory](docs/screenshots/README.md)** — Guide for organizing captured UI screenshots across all six views.
 
 ---
 
 ## Project Objectives
 
-- Demonstrate autonomous tool decision-making (answering ordinary questions directly vs. invoking tools only when needed).
-- Support multi-step reasoning within a single execution (e.g., searching live data first and feeding retrieved figures into a calculator).
-- Provide real, verifiable backend implementations for Web Search, Mathematical Evaluation, and Restricted Python Execution.
-- Persist conversations, messages, executions, and granular `tool_execution_logs` using a PostgreSQL-compatible SQLAlchemy layer alongside a zero-setup local SQLite development mode.
-- Expose transparent, user-readable execution traces in the preserved AgentX AI dark-navy React interface without leaking internal chain-of-thought or API secrets.
+- Demonstrate autonomous decision-making: respond directly to ordinary conceptual questions and invoke external tools only when required.
+- Execute multi-step reasoning within a single run (e.g., searching live data first, then computing derived results via calculator).
+- Provide real backend implementations for Web Search, Mathematical Evaluation, and Restricted Python Execution.
+- Persist conversations, messages, executions, and `tool_execution_logs` in a PostgreSQL-compatible database layer with automatic local SQLite fallback for development.
+- Present clear, non-chain-of-thought execution traces inside the preserved dark-navy AgentX AI interface.
 
 ---
 
 ## Key Features
 
-- **LangGraph + LangChain Autonomous Agent:** `StateGraph` (`agent` ↔ `tools`) powered by `ChatGroq` with configurable iteration caps and structured tool descriptions.
+- **Autonomous LangGraph Orchestration:** Compiled `StateGraph` (`agent` ↔ `tools`) powered by Groq tool-calling models with configurable step limits.
 - **Three Real Tools:**
-  1. **Web Search (`web_search`)** — Tavily Search API integration returning titles, website names, URLs, and snippets with empty-result and error handling.
-  2. **Calculator (`calculator`)** — Deterministic Python `ast` parser supporting addition, subtraction, multiplication, division, percentages (`5% of 1000`), powers (`**`, `^`), square roots (`sqrt()`, `√`), and parentheses (never uses unrestricted `eval()`).
-  3. **Python Code Executor (`python_sandbox`)** — Runs Python 3 programs outside the FastAPI process via a restricted `python3 -I` child process (AST import/builtin allowlist, empty environment, `resource` limits, disabled `socket.socket`, execution timeouts) or an optional Docker container. *Note: child-process mode is a restricted executor, not a full VM-grade OS container.*
-- **Real-Time Trace & Persistence:** Streams live step events (`REQUEST_RECEIVED`, `AGENT_DECISION`, `TOOL_SELECTED`, `TOOL_STARTED`, `TOOL_COMPLETED`, `TOOL_FAILED`, `FINAL_RESPONSE`) via SSE and persists runs across 4 tables (`conversations`, `messages`, `executions`, `tool_execution_logs`).
-- **Resilient Error Handling:** Gracefully handles missing/invalid Groq or Tavily keys, empty search results, invalid math or division by zero, Python runtime errors/timeouts, and database connection failures.
+  1. **Web Search (`web_search`)** — Tavily Search API integration returning titles, website names, `http(s)` URLs, and snippets with empty-result and error handling.
+  2. **Calculator (`calculator`)** — Safe Python `ast` math evaluator supporting arithmetic, percentages (`5% of 1000`), powers (`**`, `^`), square roots (`sqrt()`, `√`), and parentheses (never uses `eval()`).
+  3. **Python Code Executor (`python_sandbox`)** — Executes Python 3 programs outside the FastAPI process via a restricted `python3 -I` child process (AST import/builtin restrictions, empty environment, POSIX `resource` limits, disabled `socket.socket`, and timeouts) or optional Docker container.
+- **Real-Time Trace Streaming & Audit Logs:** Streams live step events (`REQUEST_RECEIVED`, `AGENT_DECISION`, `TOOL_SELECTED`, `TOOL_STARTED`, `TOOL_COMPLETED`, `TOOL_FAILED`, `FINAL_RESPONSE`) via SSE and persists 4 tables (`conversations`, `messages`, `executions`, `tool_execution_logs`).
+- **Graceful Error Recovery:** Invalid expressions, division by zero, missing API keys, Tavily errors, Python timeouts, and database failures are surfaced clearly without crashing the application.
 
 ---
 
 ## Technology Stack
 
-- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, React Router, Lucide Icons, Markdown + Prism syntax highlighting
-- **Backend:** Python 3.11+, FastAPI, Uvicorn, Pydantic v2, SQLAlchemy + `psycopg[binary]` (PostgreSQL-compatible) + SQLite local dev fallback
-- **AI Orchestration & Tools:** LangChain, LangGraph (`StateGraph`), Groq API (`langchain-groq`), Tavily Search API (`tavily-python`), AST Calculator, Subprocess/Docker Python Executor
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, React Router, Lucide Icons, `react-markdown`, `remark-gfm`, `prism-react-renderer`
+- **Backend:** Python 3.11+, FastAPI, Uvicorn, Pydantic v2, SQLAlchemy + `psycopg[binary]` (PostgreSQL-compatible) + local SQLite fallback
+- **Agent & Tools:** LangChain, LangGraph (`StateGraph`), `langchain-groq`, `tavily-python`, AST Calculator, Restricted Child-Process / Docker Python Executor
 - **Testing:** Pytest / `unittest`
 
 ---
 
 ## Architecture Overview
-
-See [docs/architecture.md](docs/architecture.md) for the complete architecture diagram, LangGraph loop, 4-table database schema, and tool safety boundaries.
 
 ```text
 React Frontend (src/) ──HTTP/SSE──▶ FastAPI Routes (backend/app/routes/)
@@ -68,67 +78,33 @@ AgentX-AI/
 │   ├── app/
 │   │   ├── __init__.py
 │   │   ├── main.py                      # FastAPI entrypoint, CORS, middleware & routers
-│   │   ├── agents/
-│   │   │   ├── __init__.py
-│   │   │   ├── agent.py                 # AgentXAgent wrapper & create_agent()
-│   │   │   ├── graph.py                 # LangGraph StateGraph & tool execution loop
-│   │   │   ├── prompts.py               # System instructions
-│   │   │   └── state.py                 # AgentState TypedDict
-│   │   ├── tools/
-│   │   │   ├── __init__.py
-│   │   │   ├── web_search.py            # Tavily Search API tool
-│   │   │   ├── calculator.py            # Safe AST mathematical calculator
-│   │   │   └── python_executor.py       # Restricted child-process / Docker Python executor
-│   │   ├── routes/
-│   │   │   ├── __init__.py
-│   │   │   ├── agent_routes.py          # /api/agent/status, /api/agent/chat(/stream)
-│   │   │   ├── tool_routes.py           # /api/tools, /api/tools/{search,calculate,python}
-│   │   │   ├── execution_routes.py      # /api/executions, /api/executions/{id}
-│   │   │   ├── conversations.py         # /api/conversations CRUD
-│   │   │   └── health.py                # /api/health
-│   │   ├── schemas/
-│   │   │   ├── __init__.py
-│   │   │   ├── request.py               # Pydantic v2 request validation models
-│   │   │   └── response.py              # Pydantic v2 response contracts
-│   │   ├── models/
-│   │   │   ├── __init__.py
-│   │   │   └── execution.py             # SQLAlchemy ORM models (4 tables) & dataclasses
-│   │   ├── database/
-│   │   │   ├── __init__.py
-│   │   │   ├── connection.py            # PostgreSQL / SQLite connection & schema setup
-│   │   │   └── repository.py            # BaseRepository, SQLAlchemyRepository, SQLiteRepository
-│   │   ├── services/
-│   │   │   ├── chat_service.py          # Conversation & agent orchestration
-│   │   │   └── execution_service.py     # Execution & tool_execution_logs persistence
-│   │   └── core/
-│   │       ├── __init__.py
-│   │       ├── config.py                # Env loading, placeholder detection & URL normalization
-│   │       ├── errors.py                # Domain exceptions & secret redaction
-│   │       ├── logging.py               # Structured logging with secret-redacting filter
-│   │       └── middleware.py            # Request size cap & JSON exception handlers
-│   ├── sandbox/
-│   │   └── Dockerfile                   # Optional non-root Alpine Python container image
-│   ├── tests/
-│   │   ├── __init__.py
-│   │   ├── conftest.py                  # Shared test helpers & offline stubs
-│   │   ├── test_calculator.py           # Calculator unit tests
-│   │   ├── test_web_search.py           # Tavily web search unit tests (mocked HTTP)
-│   │   ├── test_python_executor.py      # Restricted subprocess & timeout tests
-│   │   ├── test_agent.py                # No-tool, single-tool, multi-step & recovery tests
-│   │   └── test_api.py                  # FastAPI TestClient & live integration tests
+│   │   ├── agents/                      # agent.py, graph.py, state.py, prompts.py
+│   │   ├── tools/                       # web_search.py, calculator.py, python_executor.py
+│   │   ├── routes/                      # agent_routes.py, tool_routes.py, execution_routes.py, conversations.py, health.py
+│   │   ├── schemas/                     # request.py, response.py (Pydantic v2)
+│   │   ├── models/                      # execution.py (SQLAlchemy ORM models + dataclasses)
+│   │   ├── database/                    # connection.py, repository.py
+│   │   ├── services/                    # chat_service.py, execution_service.py
+│   │   └── core/                        # config.py, errors.py, logging.py, middleware.py
+│   ├── sandbox/Dockerfile               # Optional Alpine Python container image
+│   ├── tests/                           # conftest.py, test_calculator.py, test_web_search.py, test_python_executor.py, test_agent.py, test_api.py
 │   ├── .env.example
 │   └── requirements.txt
 ├── docs/
-│   ├── architecture.md                  # System architecture & security boundaries
-│   └── example-executions.md            # Verified outputs & illustrative agent traces
+│   ├── architecture.md
+│   ├── example-executions.md
+│   ├── requirements.md
+│   └── screenshots/README.md
 ├── src/
-│   ├── App.tsx                          # React Router shell & SSE streaming client
-│   ├── index.css                        # Tailwind CSS v4 design tokens
-│   ├── types.ts                         # Shared TypeScript interfaces
-│   └── components/                      # Dashboard, Agent Workspace, Tools, History, Docs, Settings
-├── server.ts                            # Port 3000 Vite/Express proxy gateway + local dev fallback
+│   ├── App.tsx
+│   ├── index.css
+│   ├── main.tsx
+│   ├── types.ts
+│   └── components/                      # DashboardView, AgentWorkspaceView, ToolsView, HistoryView, DocsView, SettingsView, Sidebar, MarkdownRenderer, ConfirmModal
+├── server.ts                            # Port 3000 Node/Vite dev gateway + FastAPI proxy
 ├── .env.example
 ├── .gitignore
+├── metadata.json
 ├── package.json
 └── README.md
 ```
@@ -137,16 +113,12 @@ AgentX-AI/
 
 ## Installation & Environment Configuration
 
-### 1. Clone the Repository
-
 ```bash
 git clone https://github.com/shashikumar521/AgentX-AI.git
 cd AgentX-AI
 ```
 
-### 2. Configure Environment Variables
-
-Copy `.env.example` to `.env` in the repository root (and optionally `backend/.env` if running FastAPI standalone):
+Copy `.env.example` to `.env` (and `backend/.env.example` to `backend/.env` when running FastAPI standalone):
 
 ```env
 GROQ_API_KEY=your_groq_api_key
@@ -157,14 +129,13 @@ FASTAPI_BACKEND_URL=http://localhost:8000
 CORS_ORIGINS=http://localhost:5173,http://localhost:3000
 ```
 
-- **Local Development Mode:** If `DATABASE_URL` is omitted or left as the placeholder string, AgentX AI automatically uses local SQLite (`agentx.db`) so you can run and test locally without external database credentials. Local SQLite files are ignored by Git and should not be treated as shared persistent production storage.
-- Never commit `.env` or real API credentials.
+If `DATABASE_URL` is omitted or left as the placeholder string, AgentX AI runs in `Local Development (SQLite)` mode (`./agentx.db`). Never commit `.env` or real API keys.
 
 ---
 
-## Local Setup & Running the Application
+## Running Backend & Frontend Locally
 
-### 1. Run the Python FastAPI Backend (Port 8000)
+### 1. Run Python FastAPI Backend (Port 8000)
 
 ```bash
 cd backend
@@ -174,89 +145,81 @@ pip install -r requirements.txt
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### 2. Run the React Frontend & Dev Gateway (Port 3000)
-
-In a separate terminal at the repository root:
+### 2. Run React Frontend & Dev Gateway (Port 3000)
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000` (or `http://localhost:5173` if running Vite directly). Requests to `/api/*` automatically forward to `FASTAPI_BACKEND_URL` when FastAPI is running.
+Open `http://localhost:3000`. When FastAPI is running at `FASTAPI_BACKEND_URL`, `/api/*` requests proxy directly to FastAPI.
 
 ---
 
-## How to Execute Each Tool
+## API Endpoint Documentation
 
-1. **Web Search:** Send `POST /api/tools/search` with `{"query": "LangGraph latest release"}` or test directly in the **Tools** view.
-2. **Calculator:** Send `POST /api/tools/calculate` with `{"expression": "sqrt(144) + 5% of 1000"}` (`62`) or use the Calculator card in **Tools**.
-3. **Python Code Executor:** Send `POST /api/tools/python` with `{"code": "print([2, 3, 5, 7])"}` or run snippets in the Python Editor card in **Tools**.
-
----
-
-## API Documentation
-
-| Method | Endpoint | Description |
+| Method | Endpoint | Purpose |
 | :--- | :--- | :--- |
-| `GET` | `/api/health` | Service readiness (Groq, Tavily, Python Executor, Database) and task counts |
-| `GET` | `/api/agent/status` | LangGraph orchestrator readiness, active tools, and model configuration |
-| `POST` | `/api/agent/chat` | Run the autonomous LangGraph agent synchronously |
-| `POST` | `/api/agent/chat/stream` | Stream real-time execution trace events via Server-Sent Events (SSE) |
+| `GET` | `/api/health` | Service connectivity status (Groq, Tavily, Python Executor, Database) & task counts |
+| `GET` | `/api/agent/status` | LangGraph orchestrator readiness, active tools, and model info |
+| `POST` | `/api/agent/chat` | Synchronous LangGraph agent execution |
+| `POST` | `/api/agent/chat/stream` | Real-time SSE execution trace stream |
 | `GET` | `/api/executions` | List execution runs with `tool_execution_logs` and errors |
-| `GET` | `/api/executions/{execution_id}` | Inspect a single execution record and all step logs |
-| `DELETE` | `/api/executions/{execution_id}` | Delete an execution record |
-| `GET` | `/api/tools` | List tools and current availability status |
-| `POST` | `/api/tools/search` | Execute Tavily web search directly |
-| `POST` | `/api/tools/calculate` | Evaluate mathematical expression via AST parser |
-| `POST` | `/api/tools/python` | Execute Python code in the restricted subprocess/Docker executor |
+| `GET` / `DELETE` | `/api/executions/{execution_id}` | Inspect or delete a specific execution record |
+| `GET` | `/api/tools` | Tool metadata and current availability |
+| `POST` | `/api/tools/search` | Direct Tavily web search tool endpoint |
+| `POST` | `/api/tools/calculate` | Direct safe AST calculator endpoint |
+| `POST` | `/api/tools/python` | Direct restricted Python executor endpoint |
 | `GET` / `POST` | `/api/conversations` | List or create conversations |
 | `GET` / `PATCH` / `DELETE` | `/api/conversations/{id}` | Retrieve, rename, or delete a conversation |
 
 ---
 
-## Testing Instructions
-
-### Run Backend Tests with Pytest (Recommended After Installing `backend/requirements.txt`)
+## Testing Instructions & Verified Results
 
 ```bash
+# Install backend packages first for full Pytest + FastAPI + SQLAlchemy coverage
 pytest backend/tests -v
-```
 
-### Run Core Unit & Agent Suite with Python Standard Library (`unittest`)
-
-```bash
+# Or run with Python stdlib unittest
 python3 -m unittest discover -s backend/tests -v
-```
 
-Verified result in this workspace (minimal container without `fastapi`/`sqlalchemy`/`httpx` installed):
-- **26 tests discovered** across `test_calculator.py`, `test_web_search.py`, `test_python_executor.py`, `test_agent.py`, and `test_api.py`.
-- **21 tests passed** (Calculator addition/multiplication/percentages/powers/square roots/division-by-zero/invalid syntax, mocked Tavily search results/empty results/API errors, real restricted subprocess Python execution/runtime error capture/security import blocking/timeout handling, Test A no-tool conversational response, Test B calculator tool selection, multi-step India population + 5% calculation, tool failure recovery, SQLite persistence & `tool_execution_logs`, placeholder config & secret redaction).
-- **5 tests skipped cleanly** (`TestSQLAlchemyPersistence`, 3 `TestFastAPIEndpoints` tests, and `TestLiveIntegration`, which activate automatically once `backend/requirements.txt` and live API keys are present).
-
-### Frontend Typecheck & Build
-
-```bash
+# Frontend TypeScript check & production build
 npm run lint
 npm run build
 ```
 
----
-
-## Example Executions & Error Handling
-
-See [docs/example-executions.md](docs/example-executions.md) for:
-- Verified tool and validation outputs (`sqrt(144) + 5% of 1000`, division by zero, restricted `import os` blocking).
-- Illustrative traces for **No-Tool Conversation** (`"What is artificial intelligence?"`), **Single-Tool Selection** (`"What is 1250 multiplied by 48?"`), **Multi-Step Execution** (`"Search for India's latest population estimate and calculate 5% of that population."`), and **Graceful Error Recovery**.
+**Latest Verified Results in This Workspace:**
+- **Backend Python suite (`python3 -m unittest discover -s backend/tests -v`):** **26 tests discovered — 21 passed, 5 skipped** (`TestSQLAlchemyPersistence`, 3 `TestFastAPIEndpoints` tests, and `TestLiveIntegration` skip cleanly when `sqlalchemy`, `fastapi`, `httpx`, or live API keys are absent in the container Python environment).
+- **Frontend (`npm run lint` & `npm run build`):** Both `tsc --noEmit` and Vite production build succeeded with zero errors.
 
 ---
 
-## Screenshots / UI Views Overview
+## Example Executions
 
-The preserved Stitch dark-navy UI includes six integrated views accessible from the sidebar:
-- **Dashboard (`/`):** Real-time system metrics from `/api/health`, multi-step launcher, and 5-card service connectivity matrix.
-- **AI Agent (`/agent`):** Multi-turn chat interface with GFM Markdown + syntax highlighting, cited sources, and live **Agent Activity** execution trace sidebar.
-- **Tools (`/tools`):** Dedicated interactive consoles for Web Search, Safe Calculator, and Restricted Python Executor.
-- **Execution History (`/history`):** Filterable execution audit table with inline `tool_execution_logs`, error banners, and inspector modal.
-- **Documentation (`/docs`):** Visual LangGraph flow diagram, tool overview, and API endpoint list.
-- **Settings (`/settings`):** Agent step/timeout limits, tool toggles, and read-only server/database status (no API secrets exposed in browser).
+Detailed examples—separating **verified local runtime outputs** from **illustrative multi-step agent traces**—are documented in [docs/example-executions.md](docs/example-executions.md):
+
+- **No-tool conversation:** `"What is artificial intelligence?"` → direct LLM answer, `0` tool calls.
+- **Single-tool selection:** `"What is 1250 multiplied by 48?"` → selects `calculator` → `60,000`.
+- **Multi-step reasoning:** `"Search for India's latest population estimate and calculate 5% of that population."` → `web_search` → `calculator` → cited final response.
+
+---
+
+## Screenshots
+
+UI views are preserved in dark-navy Stitch styling and documented in [docs/screenshots/README.md](docs/screenshots/README.md):
+
+- **Dashboard (`/`)** — Live service matrix, execution telemetry, and quick-launch multi-step scenarios.
+- **AI Agent (`/agent`)** — Multi-turn chat, Markdown + syntax highlighting, grounding links, and **Agent Activity** trace sidebar.
+- **Tool Explorer (`/tools`)** — Interactive test consoles for Web Search, Calculator, and Python Code Executor.
+- **Execution History (`/history`)** — Filterable audit log table with inline `tool_execution_logs` and inspector modal.
+- **Documentation (`/docs`) & Settings (`/settings`)** — Architecture diagram, endpoint reference, and safe server/database status.
+
+---
+
+## Limitations & Future Improvements
+
+- **External API Dependency:** Live agent inference and web search require valid `GROQ_API_KEY` and `TAVILY_API_KEY` secrets plus internet access.
+- **Python Execution Boundaries:** Default subprocess mode (`python3 -I`) provides restricted child-process execution (AST import/builtin limits, empty environment, timeouts) rather than a full OS/VM container; Docker mode (`PYTHON_SANDBOX_MODE=docker`) is available when stronger isolation is required.
+- **Local SQLite Mode:** Default SQLite (`./agentx.db`) is meant for local development; supply a PostgreSQL `DATABASE_URL` for shared persistence.
+- **Future Improvements:** Add user authentication for multi-user deployments, automated Playwright UI screenshot capture in CI, and optional streaming token-level output alongside tool trace events.

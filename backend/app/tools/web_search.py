@@ -8,6 +8,7 @@ from typing import Any, Dict, List
 from urllib.parse import urlparse
 
 from ..core.config import Settings, get_settings
+from ..core.errors import sanitize_error_message
 
 
 class WebSearchError(RuntimeError):
@@ -81,18 +82,21 @@ def search_web(
         except (urllib.error.URLError, TimeoutError) as exc:
             raise WebSearchError("Tavily Search request timed out or network was unreachable.") from exc
     except Exception as exc:
-        msg = str(exc)
+        msg = sanitize_error_message(str(exc))
         if "401" in msg or "Unauthorized" in msg or "Invalid API" in msg:
             raise WebSearchError("Tavily API key is invalid or unauthorized.") from exc
         if "timeout" in msg.lower():
             raise WebSearchError("Tavily Search request timed out.") from exc
         raise WebSearchError(f"Tavily Search unavailable: {msg[:200]}") from exc
 
+    if not isinstance(raw_response, dict):
+        raw_response = {}
+
     results_raw: List[Dict[str, Any]] = raw_response.get("results") or []
     formatted_results: List[Dict[str, Any]] = []
     for item in results_raw:
         url = str(item.get("url") or "").strip()
-        if not url:
+        if not url or not url.startswith(("http://", "https://")):
             continue
         snippet = str(item.get("content") or "").strip()
         formatted_results.append(

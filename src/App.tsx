@@ -80,9 +80,12 @@ function AgentXShell() {
 
   const [health, setHealth] = useState<HealthStatus | null>(null);
   const [healthLoading, setHealthLoading] = useState(true);
+  const [healthError, setHealthError] = useState<string | null>(null);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeConvId, setActiveConvId] = useState<string>('');
   const [executions, setExecutions] = useState<ExecutionRecord[]>([]);
+  const [executionsLoading, setExecutionsLoading] = useState(true);
+  const [executionsError, setExecutionsError] = useState<string | null>(null);
   const [settings, setSettings] = useState<AgentSettings>(loadSettings);
 
   const [isSending, setIsSending] = useState(false);
@@ -115,13 +118,22 @@ function AgentXShell() {
   );
 
   const fetchInitialData = useCallback(async () => {
+    setHealthLoading(true);
+    setExecutionsLoading(true);
+    setHealthError(null);
+    setExecutionsError(null);
     try {
       const [healthRes, convRes, execRes] = await Promise.all([
         fetch('/api/health'),
         fetch('/api/conversations'),
         fetch('/api/executions'),
       ]);
-      if (healthRes.ok) setHealth(await healthRes.json());
+      if (healthRes.ok) {
+        setHealth(await healthRes.json());
+      } else {
+        setHealth(null);
+        setHealthError(`Health check returned HTTP ${healthRes.status}.`);
+      }
       if (convRes.ok) {
         const convList: Conversation[] = await convRes.json();
         setConversations(convList);
@@ -130,11 +142,18 @@ function AgentXShell() {
           return convList[0]?.id || '';
         });
       }
-      if (execRes.ok) setExecutions(await execRes.json());
+      if (execRes.ok) {
+        setExecutions(await execRes.json());
+      } else {
+        setExecutionsError(`Execution history returned HTTP ${execRes.status}.`);
+      }
     } catch {
-      // Keep UI resilient if transient fetch error occurs
+      setHealth(null);
+      setHealthError('Unable to reach the AgentX AI backend service.');
+      setExecutionsError('Unable to load recent execution activity.');
     } finally {
       setHealthLoading(false);
+      setExecutionsLoading(false);
     }
   }, []);
 
@@ -143,20 +162,36 @@ function AgentXShell() {
   }, [fetchInitialData]);
 
   const refreshTelemetry = useCallback(async () => {
+    setHealthError(null);
+    setExecutionsError(null);
     try {
       const [healthRes, execRes, convRes] = await Promise.all([
         fetch('/api/health'),
         fetch('/api/executions'),
         fetch('/api/conversations'),
       ]);
-      if (healthRes.ok) setHealth(await healthRes.json());
-      if (execRes.ok) setExecutions(await execRes.json());
+      if (healthRes.ok) {
+        setHealth(await healthRes.json());
+      } else {
+        setHealth(null);
+        setHealthError(`Health check returned HTTP ${healthRes.status}.`);
+      }
+      if (execRes.ok) {
+        setExecutions(await execRes.json());
+      } else {
+        setExecutionsError(`Execution history returned HTTP ${execRes.status}.`);
+      }
       if (convRes.ok) {
         const convList: Conversation[] = await convRes.json();
         setConversations(convList);
       }
     } catch {
-      // ignore transient telemetry failure
+      setHealth(null);
+      setHealthError('Unable to reach the AgentX AI backend service.');
+      setExecutionsError('Unable to load recent execution activity.');
+    } finally {
+      setHealthLoading(false);
+      setExecutionsLoading(false);
     }
   }, []);
 
@@ -477,8 +512,15 @@ function AgentXShell() {
   const activeConversation =
     conversations.find((c) => c.id === activeConvId) ?? conversations[0] ?? null;
 
+  const handleInspectExecution = useCallback(
+    (executionId: string) => {
+      routerNavigate(`/history?inspect=${encodeURIComponent(executionId)}`);
+    },
+    [routerNavigate],
+  );
+
   return (
-    <div className="min-h-screen bg-surface text-on-surface flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-surface text-on-surface flex flex-col lg:flex-row overflow-x-hidden">
       <Sidebar
         activePage={activePage}
         onNavigate={navigate}
@@ -504,8 +546,14 @@ function AgentXShell() {
             <DashboardView
               health={health}
               healthLoading={healthLoading}
+              healthError={healthError}
+              executions={executions}
+              executionsLoading={executionsLoading}
+              executionsError={executionsError}
+              onRefresh={refreshTelemetry}
               onNavigate={navigate}
               onLaunchPrompt={handleLaunchPrompt}
+              onInspectExecution={handleInspectExecution}
             />
           }
         />

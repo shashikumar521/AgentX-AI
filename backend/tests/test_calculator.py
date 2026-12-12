@@ -32,6 +32,7 @@ class TestCalculator(unittest.TestCase):
         self.assertEqual(calculate_expression("sqrt(144)")["value"], 12)
         self.assertEqual(calculate_expression("√(81) + sqrt(16)")["value"], 13)
         self.assertEqual(calculate_expression("√25 * 2")["value"], 10)
+        self.assertAlmostEqual(calculate_expression("round(1.2345, 999)")["value"], 1.2345)
 
     def test_invalid_expressions(self) -> None:
         with self.assertRaises(CalculationError):

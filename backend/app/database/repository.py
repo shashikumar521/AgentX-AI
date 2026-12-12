@@ -30,6 +30,15 @@ def utc_now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def _safe_json_loads(raw: Optional[str], default: Any) -> Any:
+    if not raw:
+        return default
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        return default
+
+
 def format_display_datetime(iso_str: str) -> str:
     try:
         dt = datetime.fromisoformat(iso_str.replace("Z", "+00:00"))
@@ -212,8 +221,8 @@ class SQLAlchemyRepository(BaseRepository):
                     "id": m.id,
                     "role": m.role,
                     "content": m.content,
-                    "toolCalls": json.loads(m.tool_calls_json or "[]"),
-                    "sources": json.loads(m.sources_json or "[]"),
+                    "toolCalls": _safe_json_loads(m.tool_calls_json, []),
+                    "sources": _safe_json_loads(m.sources_json, []),
                     "timestamp": m.timestamp,
                     "durationSec": m.duration_sec,
                 }
@@ -241,8 +250,8 @@ class SQLAlchemyRepository(BaseRepository):
                 "executionId": lg.execution_id,
                 "stepOrder": lg.step_order,
                 "toolName": lg.tool_name,
-                "toolInput": json.loads(lg.tool_input_json or "{}"),
-                "toolOutput": json.loads(lg.tool_output_json or "{}"),
+                "toolInput": _safe_json_loads(lg.tool_input_json, {}),
+                "toolOutput": _safe_json_loads(lg.tool_output_json, {}),
                 "status": lg.status,
                 "durationMs": lg.duration_ms,
                 "errorMessage": lg.error_message,
@@ -257,7 +266,7 @@ class SQLAlchemyRepository(BaseRepository):
             final_response=row.final_response,
             tools_used=row.tools_used,
             tool_calls_count=row.tool_calls_count,
-            events=json.loads(row.events_json or "[]"),
+            events=_safe_json_loads(row.events_json, []),
             tool_logs=tool_logs,
             status=row.status,
             error_message=row.error_message,
@@ -493,8 +502,8 @@ class SQLiteRepository(BaseRepository):
                 "id": m["id"],
                 "role": m["role"],
                 "content": m["content"],
-                "toolCalls": json.loads(m["tool_calls_json"] or "[]"),
-                "sources": json.loads(m["sources_json"] or "[]"),
+                "toolCalls": _safe_json_loads(m["tool_calls_json"], []),
+                "sources": _safe_json_loads(m["sources_json"], []),
                 "timestamp": m["timestamp"],
                 "durationSec": m["duration_sec"],
             }
@@ -529,8 +538,8 @@ class SQLiteRepository(BaseRepository):
                 "executionId": lg["execution_id"],
                 "stepOrder": int(lg["step_order"]),
                 "toolName": lg["tool_name"],
-                "toolInput": json.loads(lg["tool_input_json"] or "{}"),
-                "toolOutput": json.loads(lg["tool_output_json"] or "{}"),
+                "toolInput": _safe_json_loads(lg["tool_input_json"], {}),
+                "toolOutput": _safe_json_loads(lg["tool_output_json"], {}),
                 "status": lg["status"],
                 "durationMs": int(lg["duration_ms"]),
                 "errorMessage": lg["error_message"],
@@ -545,7 +554,7 @@ class SQLiteRepository(BaseRepository):
             final_response=row["final_response"],
             tools_used=row["tools_used"],
             tool_calls_count=int(row["tool_calls_count"]),
-            events=json.loads(row["events_json"] or "[]"),
+            events=_safe_json_loads(row["events_json"], []),
             tool_logs=tool_logs,
             status=row["status"],
             error_message=row["error_message"],

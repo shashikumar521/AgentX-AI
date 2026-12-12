@@ -205,6 +205,27 @@ class TestAgentBehaviorAndOrchestration(unittest.TestCase):
         self.assertEqual(res_math["execution"]["toolLogs"][0]["status"], "Failed")
         self.assertIn("zero", (res_math["execution"]["toolLogs"][0]["errorMessage"] or "").lower())
 
+        # Verify python_sandbox runtime error emits TOOL_FAILED event and recovers cleanly
+        llm_py = _ScriptedLLM(
+            [
+                AIMessage(
+                    content="",
+                    tool_calls=[{"id": "tc1", "name": "python_sandbox", "args": {"code": "print(1 / 0)"}}],
+                ),
+                AIMessage(content="The Python script raised ZeroDivisionError."),
+            ]
+        )
+        chat_py = ChatService(
+            self.repo,
+            self.exec_svc,
+            settings=self.cfg,
+            runner=AgentXGraphRunner(settings=self.cfg, llm_override=llm_py),
+        )
+        res_py = chat_py.handle_chat(conversation_id="conv-pyfail", message="Run 1/0 in Python")
+        py_failed_events = [e for e in res_py["execution"]["events"] if e["event_type"] == "TOOL_FAILED"]
+        self.assertEqual(len(py_failed_events), 1)
+        self.assertEqual(res_py["execution"]["toolLogs"][0]["status"], "Failed")
+
     def test_persistence_across_repo_reopen_and_tool_logs(self) -> None:
         llm = _ScriptedLLM(
             [

@@ -25,14 +25,22 @@ const SANDBOX_MODE = (process.env.PYTHON_SANDBOX_MODE || 'auto').trim().toLowerC
 const SANDBOX_IMAGE = (process.env.PYTHON_SANDBOX_IMAGE || 'agentx-python-sandbox:latest').trim();
 const FASTAPI_URL = (process.env.FASTAPI_BACKEND_URL || '').trim();
 
+const PLACEHOLDER_SECRETS = new Set([
+  '',
+  'MY_GROQ_API_KEY',
+  'your_groq_api_key',
+  'MY_TAVILY_API_KEY',
+  'your_tavily_api_key',
+]);
+
 function getGroqKey(): string {
   const key = (process.env.GROQ_API_KEY || '').trim();
-  return key && key !== 'MY_GROQ_API_KEY' ? key : '';
+  return key && !PLACEHOLDER_SECRETS.has(key) ? key : '';
 }
 
 function getTavilyKey(): string {
   const key = (process.env.TAVILY_API_KEY || '').trim();
-  return key && key !== 'MY_TAVILY_API_KEY' ? key : '';
+  return key && !PLACEHOLDER_SECRETS.has(key) ? key : '';
 }
 
 function resolveSqlitePath(): string {
@@ -133,7 +141,11 @@ function safeEvaluateMath(rawExpr: string): { value: number; formatted: string }
   if (!expr) throw new Error('Expression cannot be empty.');
   if (expr.length > 500) throw new Error('Expression exceeds maximum allowed length (500 characters).');
 
-  expr = expr.replace(/,/g, '').replace(/×/g, '*').replace(/÷/g, '/').replace(/\*\*/g, '^');
+  expr = expr
+    .replace(/(?<=\d),(?=\d{3}(?!\d))/g, '')
+    .replace(/×/g, '*')
+    .replace(/÷/g, '/')
+    .replace(/\*\*/g, '^');
   expr = expr.replace(/√\s*\(/g, 'sqrt(');
   expr = expr.replace(/√\s*([0-9]+(?:\.[0-9]+)?)/g, 'sqrt($1)');
   expr = expr.replace(
@@ -142,7 +154,7 @@ function safeEvaluateMath(rawExpr: string): { value: number; formatted: string }
   );
   expr = expr.replace(/(\d+(?:\.\d+)?)\s*%/g, '($1 * 0.01)');
 
-  if (!/^[0-9a-zA-Z_+\-*/().%\s^]+$/.test(expr)) {
+  if (!/^[0-9a-zA-Z_+\-*/().%\s^,]+$/.test(expr)) {
     throw new Error('Invalid calculation expression. Use numbers, +, -, *, /, %, ^, sqrt(), and ( ).');
   }
 
@@ -235,16 +247,33 @@ function safeEvaluateMath(rawExpr: string): { value: number; formatted: string }
       skipWs();
       if (expr[pos] === '(') {
         pos++;
-        const arg = parseExpression();
+        const args: number[] = [parseExpression()];
         skipWs();
+        while (expr[pos] === ',') {
+          pos++;
+          args.push(parseExpression());
+          skipWs();
+        }
         if (expr[pos] !== ')') throw new Error('Mismatched parentheses in function call.');
         pos++;
         if (ident === 'sqrt') {
-          if (arg < 0) throw new Error('Square root of a negative number is not supported.');
-          return Math.sqrt(arg);
+          if (args.length !== 1) throw new Error('sqrt() accepts exactly 1 argument.');
+          if (args[0] < 0) throw new Error('Square root of a negative number is not supported.');
+          return Math.sqrt(args[0]);
         }
-        if (ident === 'abs') return Math.abs(arg);
-        if (ident === 'round') return Math.round(arg);
+        if (ident === 'abs') {
+          if (args.length !== 1) throw new Error('abs() accepts exactly 1 argument.');
+          return Math.abs(args[0]);
+        }
+        if (ident === 'round') {
+          if (args.length === 1) return Math.round(args[0]);
+          if (args.length === 2) {
+            const digits = Math.max(-15, Math.min(15, Math.trunc(args[1])));
+            const factor = Math.pow(10, digits);
+            return Math.round(args[0] * factor) / factor;
+          }
+          throw new Error('round() accepts 1 or 2 arguments.');
+        }
         throw new Error(`Function '${ident}' is not permitted.`);
       }
       if (ident === 'pi') return Math.PI;
@@ -459,7 +488,7 @@ async function runTavilySearch(query: string, maxResults = 5) {
     results?: Array<{ title?: string; url?: string; content?: string }>;
   };
   const results: SearchResultItem[] = (raw.results || [])
-    .filter((r) => Boolean(r.url))
+    .filter((r) => Boolean(r.url && (r.url.startsWith('http://') || r.url.startsWith('https://'))))
     .map((r) => {
       let host = 'web';
       try {
@@ -877,29 +906,38 @@ async function runGroqAgent(params: {
           const durMs = Math.round(performance.now() - t0);
           const durSec = Number(Math.max(0.01, durMs / 1000).toFixed(2));
           toolSummaries.push({ tool: toolName, durationSec: durSec });
+
+          const pyPayload =
+            toolName === 'python_sandbox' && toolPayload && typeof toolPayload === 'object'
+              ? (toolPayload as { status?: string; stderr?: string })
+              : null;
+          const isToolFailure = Boolean(pyPayload && (pyPayload.status === 'Failed' || pyPayload.status === 'Timeout'));
+          const logStatus = isToolFailure && pyPayload?.status ? pyPayload.status : 'Completed';
+          const logError = isToolFailure ? sanitizeError(pyPayload?.stderr || 'Execution failed') : null;
+
           toolLogsToSave.push({
             stepOrder: logOrder++,
             toolName,
             toolInput: args,
             toolOutput: toolPayload,
-            status: 'Completed',
+            status: logStatus,
             durationMs: durMs,
-            errorMessage: null,
+            errorMessage: logError,
             createdAt: utcIso(),
           });
 
           emit({
             id: `evt-${crypto.randomBytes(5).toString('hex')}`,
-            event_type: 'TOOL_COMPLETED',
+            event_type: isToolFailure ? 'TOOL_FAILED' : 'TOOL_COMPLETED',
             tool_name: toolName,
             stepLabel: `STEP ${stepNum++}`,
-            title: `${toolName.toUpperCase()} COMPLETED`,
-            summary: `${toolName} finished in ${durSec.toFixed(2)}s.`,
-            status: 'Completed',
-            durationLabel: `${durSec.toFixed(2)}s`,
+            title: isToolFailure ? `${toolName.toUpperCase()} ${logStatus.toUpperCase()}` : `${toolName.toUpperCase()} COMPLETED`,
+            summary: isToolFailure && logError ? logError.slice(0, 220) : `${toolName} finished in ${durSec.toFixed(2)}s.`,
+            status: isToolFailure ? 'Failed' : 'Completed',
+            durationLabel: isToolFailure ? logStatus : `${durSec.toFixed(2)}s`,
             duration_ms: durMs,
             timestamp: clockTime(),
-            detailLabel: 'Input & Output',
+            detailLabel: isToolFailure ? 'Error' : 'Input & Output',
             payload: { input: args, output: toolPayload },
           });
 

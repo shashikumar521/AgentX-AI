@@ -334,17 +334,18 @@ class AgentXGraphRunner:
                     )
                     tool_step_order += 1
 
+                    is_tool_failure = tool_status in ("Failed", "Timeout")
                     emit(
                         _make_event(
-                            event_type="TOOL_COMPLETED",
+                            event_type="TOOL_FAILED" if is_tool_failure else "TOOL_COMPLETED",
                             step_num=step_counter,
                             tool_name=tool_name,
-                            title=f"{tool_name.upper()} COMPLETED",
-                            summary=f"{tool_name} finished in {dur_sec:.2f}s.",
-                            status="Completed",
-                            duration_label=f"{dur_sec:.2f}s",
+                            title=f"{tool_name.upper()} {tool_status.upper()}",
+                            summary=(tool_err[:220] if is_tool_failure and tool_err else f"{tool_name} finished in {dur_sec:.2f}s."),
+                            status="Failed" if is_tool_failure else "Completed",
+                            duration_label=tool_status if is_tool_failure else f"{dur_sec:.2f}s",
                             duration_ms=dur_ms,
-                            detail_label="Input & Output",
+                            detail_label="Error" if is_tool_failure else "Input & Output",
                             payload={"input": _safe_preview(tool_args), "output": _safe_preview(parsed_payload)},
                         )
                     )

@@ -27,7 +27,12 @@ class TestWebSearch(unittest.TestCase):
                     "title": "Worldometer India Population",
                     "url": "https://www.worldometers.info/world-population/india-population/",
                     "content": "The current population of India is 1,450,935,791.",
-                }
+                },
+                {
+                    "title": "Unsafe Link",
+                    "url": "javascript:alert(1)",
+                    "content": "Should be ignored",
+                },
             ],
         }
         with patch.dict(sys.modules, {"tavily": None}):

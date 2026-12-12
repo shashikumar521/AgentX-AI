@@ -1,7 +1,24 @@
 {
-  "name": "react-example",
+  "name": "agentx-ai",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "AgentX AI — Think Beyond. Execute Smarter. Autonomous AI agent powered by LangChain, LangGraph, Groq, Tavily, and FastAPI.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shashikumar521/AgentX-AI.git"
+  },
+  "keywords": [
+    "langchain",
+    "langgraph",
+    "ai-agent",
+    "generative-ai",
+    "groq",
+    "tavily",
+    "fastapi",
+    "react",
+    "typescript",
+    "python"
+  ],
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
