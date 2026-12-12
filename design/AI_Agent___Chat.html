@@ -1,0 +1,756 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent / Chat — AgentX AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bcfb6e5101107db4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080B14',
+        'on-surface': '#F8FAFC',
+        'surface-sidebar': '#0D1220',
+        'surface-card': '#121A2A',
+        'surface-elevated': '#182235',
+        'on-surface-muted': '#94A3B8',
+        'on-surface-subtle': '#8E9FB8',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#6366F1',
+        'secondary-accent': '#8B5CF6',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E0E7FF',
+        'outline': '#334155',
+        'outline-subtle': '#1E293B',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#052E16',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271400',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'error': '#EF4444',
+        'on-error': '#080B14',
+        'error-container': '#450A0A',
+        'on-error-container': '#FCA5A5',
+        'running': '#38BDF8',
+        'on-running': '#082F49',
+        'running-container': '#0C4A6E',
+        'on-running-container': '#BAE6FD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen bg-surface text-on-surface flex flex-col lg:flex-row">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-lg py-gutter-md bg-surface-sidebar border-b border-outline-subtle sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="mobile-menu-open" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-elevated text-on-surface border border-outline-subtle">
+          <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">AgentX AI</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="mobile-activity-open" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-elevated border border-outline text-on-surface font-label text-label-sm">
+          <i data-lucide="activity" class="w-3.5 h-3.5 text-primary-accent" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm">Activity</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-surface/80 z-30 lg:hidden"></div>
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-surface-sidebar border-r border-outline-subtle flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-screen shrink-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="../dashboard/HomeDashboard.html" class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 rounded-md bg-primary flex items-center justify-center text-on-primary shrink-0">
+              <i data-lucide="cpu" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">AgentX AI</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-subtle">Think Beyond. Execute Smarter.</span>
+            </div>
+          </a>
+          <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-muted hover:text-on-surface">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- New Chat CTA -->
+        <button id="sidebar-new-chat-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent transition-colors duration-state-change">
+          <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">New Chat</span>
+        </button>
+
+        <!-- Main Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/HomeDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="AgentWorkspace.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <i data-lucide="bot" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">AI Agent</span>
+          </a>
+          <a href="../tool-explorer/ToolExplorer.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="wrench" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Tools</span>
+          </a>
+          <a href="../execution-history/ExecutionHistory.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="history" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Execution History</span>
+          </a>
+          <a href="../documentation/Documentation.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="book-open" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Documentation</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <!-- Recent Conversations -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-subtle">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Recent Conversations</span>
+            <span id="conv-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle tabular-nums">3</span>
+          </div>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-gutter-sm text-on-surface-subtle pointer-events-none">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i>
+            </span>
+            <input id="conv-search" type="search" placeholder="Search conversations..." class="w-full rounded bg-surface-elevated border border-outline-subtle pl-7 pr-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:border-primary-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div id="conv-list" class="flex flex-col gap-gutter-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- User Profile -->
+      <div class="p-gutter-lg border-t border-outline-subtle">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-9 h-9 rounded-full bg-surface-elevated border border-outline flex items-center justify-center font-label text-label-sm text-on-surface shrink-0">
+              AR
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Aarav Rao</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle truncate">AI Platform Lead</span>
+            </div>
+          </div>
+          <a href="../settings/Settings.html" aria-label="Account settings" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center: Main Chat Conversation -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-screen">
+      <!-- Chat Header -->
+      <header class="px-gutter-lg lg:px-gutter-xl py-gutter-md bg-surface-sidebar border-b border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">AgentX AI</h1>
+            <span id="agent-status-badge" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" id="agent-status-text">Ready</span>
+            </span>
+          </div>
+          <!-- View State Switcher for UI Review -->
+          <div class="hidden sm:flex items-center gap-gutter-xs bg-surface-elevated p-gutter-xs rounded border border-outline-subtle" role="group" aria-label="Workspace state preview">
+            <button type="button" data-state-btn="empty" class="state-tab px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-on-surface-muted hover:text-on-surface">Empty</button>
+            <button type="button" data-state-btn="active" class="state-tab px-gutter-sm py-gutter-xs rounded font-label text-label-sm bg-primary text-on-primary">Multi-Step</button>
+            <button type="button" data-state-btn="thinking" class="state-tab px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-on-surface-muted hover:text-on-surface">Running</button>
+            <button type="button" data-state-btn="error" class="state-tab px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-on-surface-muted hover:text-on-surface">Error</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="header-new-chat" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-elevated border border-outline text-on-surface font-label text-label-sm hover:border-primary-accent transition-colors duration-state-change">
+            <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm">New</span>
+          </button>
+          <button id="header-clear-chat" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-elevated border border-outline-subtle text-on-surface-muted font-label text-label-sm hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm">Clear</span>
+          </button>
+          <button id="toggle-activity-panel" type="button" aria-expanded="true" aria-label="Toggle agent activity panel" class="hidden lg:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-elevated border border-outline-subtle text-on-surface-muted font-label text-label-sm hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+            <i data-lucide="panel-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm">Activity</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Chat Body -->
+      <main class="flex-1 flex flex-col justify-between p-gutter-lg lg:p-gutter-xl gap-gutter-lg max-w-4xl w-full mx-auto">
+
+        <!-- Empty State -->
+        <section id="chat-empty-state" hidden class="flex-1 flex flex-col items-center justify-center text-center gap-gutter-xl py-section">
+          <div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary-container border border-primary-accent/30 flex items-center justify-center">
+            <i data-lucide="bot" class="w-6 h-6" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-gutter-sm max-w-lg">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">What can I help you accomplish?</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Give me a task. I&#39;ll decide which tools to use and execute it.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md w-full max-w-2xl text-left">
+            <button type="button" data-prompt="Search for the latest developments in artificial intelligence." class="prompt-chip bg-surface-card border border-outline-subtle rounded-lg p-gutter-md hover:bg-surface-elevated hover:border-outline transition-colors duration-state-change flex items-start gap-gutter-sm">
+              <i data-lucide="globe" class="w-4 h-4 text-primary-accent shrink-0 mt-0.5" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Search for the latest developments in artificial intelligence.</span>
+            </button>
+            <button type="button" data-prompt="Calculate 987654 × 876543." class="prompt-chip bg-surface-card border border-outline-subtle rounded-lg p-gutter-md hover:bg-surface-elevated hover:border-outline transition-colors duration-state-change flex items-start gap-gutter-sm">
+              <i data-lucide="calculator" class="w-4 h-4 text-secondary-accent shrink-0 mt-0.5" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Calculate 987654 × 876543.</span>
+            </button>
+            <button type="button" data-prompt="Write and execute a Python program to find prime numbers." class="prompt-chip bg-surface-card border border-outline-subtle rounded-lg p-gutter-md hover:bg-surface-elevated hover:border-outline transition-colors duration-state-change flex items-start gap-gutter-sm">
+              <i data-lucide="code-2" class="w-4 h-4 text-success shrink-0 mt-0.5" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Write and execute a Python program to find prime numbers.</span>
+            </button>
+            <button type="button" data-prompt="Research India&#39;s population and calculate 5% of it." class="prompt-chip bg-surface-card border border-outline-subtle rounded-lg p-gutter-md hover:bg-surface-elevated hover:border-outline transition-colors duration-state-change flex items-start gap-gutter-sm">
+              <i data-lucide="layers" class="w-4 h-4 text-primary-accent shrink-0 mt-0.5" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Research India&#39;s population and calculate 5% of it.</span>
+            </button>
+            <button type="button" data-prompt="Compare two technologies using web search." class="prompt-chip sm:col-span-2 bg-surface-card border border-outline-subtle rounded-lg p-gutter-md hover:bg-surface-elevated hover:border-outline transition-colors duration-state-change flex items-start gap-gutter-sm">
+              <i data-lucide="git-compare" class="w-4 h-4 text-secondary-accent shrink-0 mt-0.5" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Compare two technologies using web search.</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Active Conversation Thread -->
+        <section id="chat-thread" class="flex-1 flex flex-col gap-gutter-lg">
+          <!-- User Message -->
+          <div class="flex justify-end">
+            <div class="max-w-xl bg-primary-container border border-primary-accent/30 rounded-xl px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Search for India&#39;s population and calculate 5% of it.</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted self-end tabular-nums">17:28:12</span>
+            </div>
+          </div>
+
+          <!-- AI Response Bubble -->
+          <article class="bg-surface-card border border-outline-subtle rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-subtle">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center">
+                  <i data-lucide="bot" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">AgentX AI</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle tabular-nums">17:28:15 · 2.41s</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button id="copy-response-btn" type="button" aria-label="Copy response" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-elevated border border-outline-subtle text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+                  <i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span data-design-text-token="label-sm" id="copy-label">Copy</span>
+                </button>
+                <button id="retry-response-btn" type="button" aria-label="Retry response" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-elevated border border-outline-subtle text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span data-design-text-token="label-sm">Retry</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Tool Execution References -->
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-elevated border border-outline-subtle font-mono text-mono-sm text-on-surface-muted">
+                <i data-lucide="globe" class="w-3.5 h-3.5 text-primary-accent" aria-hidden="true"></i>
+                web_search (1.12s)
+              </span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-elevated border border-outline-subtle font-mono text-mono-sm text-on-surface-muted">
+                <i data-lucide="calculator" class="w-3.5 h-3.5 text-secondary-accent" aria-hidden="true"></i>
+                calculator (0.04s)
+              </span>
+            </div>
+
+            <!-- Markdown & Code Block Content -->
+            <div id="ai-response-content" class="flex flex-col gap-gutter-md text-body-md text-on-surface">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Based on current demographic estimates retrieved via Tavily Web Search, India&#39;s population is approximately <strong class="font-semibold text-on-surface">1,450,935,791</strong>.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Using the Calculator tool to compute 5% of that figure:
+              </p>
+              <div class="bg-surface border border-outline-subtle rounded-lg overflow-hidden">
+                <div class="flex items-center justify-between px-gutter-md py-gutter-xs bg-surface-elevated border-b border-outline-subtle">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">calculation</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Verified</span>
+                </div>
+                <pre class="p-gutter-md font-mono text-mono-sm text-on-surface overflow-x-auto">1,450,935,791 * 0.05 = 72,546,789.55</pre>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                5% of India&#39;s population is approximately <strong class="text-on-surface">72.55 million</strong> people.
+              </p>
+            </div>
+          </article>
+
+          <!-- Second Turn: Python Code Execution Example -->
+          <div class="flex justify-end">
+            <div class="max-w-xl bg-primary-container border border-primary-accent/30 rounded-xl px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Write and execute a Python program to find prime numbers up to 30.</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted self-end tabular-nums">17:29:04</span>
+            </div>
+          </div>
+
+          <article class="bg-surface-card border border-outline-subtle rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-subtle">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center">
+                  <i data-lucide="bot" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">AgentX AI</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle tabular-nums">17:29:06 · 0.48s</span>
+              </div>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-elevated border border-outline-subtle font-mono text-mono-sm text-on-surface-muted">
+                <i data-lucide="code-2" class="w-3.5 h-3.5 text-success" aria-hidden="true"></i>
+                python_sandbox (0.31s)
+              </span>
+            </header>
+            <div class="bg-surface border border-outline-subtle rounded-lg overflow-hidden">
+              <div class="flex items-center justify-between px-gutter-md py-gutter-xs bg-surface-elevated border-b border-outline-subtle">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">python · isolated sandbox</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Exit 0</span>
+              </div>
+              <pre class="p-gutter-md font-mono text-mono-sm text-on-surface overflow-x-auto"><span class="text-secondary-accent">def</span> <span class="text-on-primary-container">primes_up_to</span>(n):
+    <span class="text-secondary-accent">return</span> [x <span class="text-secondary-accent">for</span> x <span class="text-secondary-accent">in</span> range(2, n + 1) <span class="text-secondary-accent">if</span> all(x % d != 0 <span class="text-secondary-accent">for</span> d <span class="text-secondary-accent">in</span> range(2, int(x**0.5) + 1))]
+
+print(primes_up_to(30))
+<span class="text-on-surface-subtle"># stdout: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</span></pre>
+            </div>
+          </article>
+
+          <!-- Thinking / Streaming State (Hidden by default) -->
+          <article id="chat-thinking-state" hidden class="bg-surface-card border border-running/40 rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-running" aria-hidden="true"></span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Agent is executing tools...</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-running tabular-nums">Step 4/8 · Running</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Streaming response from LangGraph node <span class="font-mono text-mono-sm text-on-surface">tool_executor</span>...</p>
+          </article>
+
+          <!-- Recoverable Error State (Hidden by default) -->
+          <article id="chat-error-state" hidden role="alert" class="bg-error-container/30 border border-error rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-error shrink-0 mt-0.5" aria-hidden="true"></i>
+              <div class="flex flex-col gap-gutter-xs flex-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Backend API Unavailable</h3>
+                <p id="chat-error-message" data-design-text-token="body-sm" class="font-body text-body-sm text-on-error-container">
+                  Could not reach POST /api/chat. Ensure the FastAPI + LangGraph server is running and VITE_API_BASE_URL is configured.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="error-retry-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-error text-on-error font-label text-label-sm">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm">Retry Request</span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Message Input Bar -->
+        <form id="chat-form" class="bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+          <textarea id="chat-input" rows="2" placeholder="Ask AgentX AI to research, calculate, or run Python... (Enter to send, Shift+Enter for new line)" class="w-full bg-transparent border-0 resize-none font-body text-body-md text-on-surface placeholder:text-on-surface-subtle focus:ring-0 focus:outline-none p-gutter-xs"></textarea>
+          <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs border-t border-outline-subtle">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Tools enabled: Web Search, Calculator, Python Sandbox</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="stop-gen-btn" hidden type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-error-container text-on-error-container border border-error font-label text-label-sm">
+                <i data-lucide="square" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm">Stop Generation</span>
+              </button>
+              <button id="send-btn" type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-state-change">
+                <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Send</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <!-- Right Panel: Real-Time Agent Activity & Tool Execution -->
+    <aside id="activity-panel" class="w-full lg:w-96 bg-surface-sidebar border-t lg:border-t-0 lg:border-l border-outline-subtle flex flex-col shrink-0">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-subtle flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <i data-lucide="activity" class="w-4 h-4 text-primary-accent" aria-hidden="true"></i>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Agent Activity</h2>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle tabular-nums">8 Steps · 2.41s</span>
+      </div>
+
+      <div id="activity-timeline" class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto">
+        <!-- Step 1 -->
+        <details class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-md group">
+          <summary class="flex items-center justify-between gap-gutter-sm cursor-pointer list-none">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">STEP 1</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">REQUEST RECEIVED</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Agent received the user&#39;s task.</span>
+            </div>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Completed</span>
+          </summary>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-outline-subtle flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">17:28:12.04 · 12ms</span>
+            <pre class="bg-surface p-gutter-sm rounded font-mono text-mono-sm text-on-surface-muted overflow-x-auto">{&#34;task&#34;: &#34;Search for India&#39;s population and calculate 5% of it.&#34;}</pre>
+          </div>
+        </details>
+
+        <!-- Step 2 -->
+        <details class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-md">
+          <summary class="flex items-center justify-between gap-gutter-sm cursor-pointer list-none">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">STEP 2</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">AGENT DECISION</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Current population requires web search.</span>
+            </div>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Completed</span>
+          </summary>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-outline-subtle flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">17:28:12.26 · 220ms</span>
+            <pre class="bg-surface p-gutter-sm rounded font-mono text-mono-sm text-on-surface-muted overflow-x-auto">{&#34;route&#34;: &#34;invoke_tool&#34;, &#34;reason&#34;: &#34;Requires up-to-date demographic data&#34;}</pre>
+          </div>
+        </details>
+
+        <!-- Step 3 -->
+        <details class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-md">
+          <summary class="flex items-center justify-between gap-gutter-sm cursor-pointer list-none">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">STEP 3</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">TOOL SELECTED</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Web Search Tool selected.</span>
+            </div>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Completed</span>
+          </summary>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-outline-subtle">
+            <pre class="bg-surface p-gutter-sm rounded font-mono text-mono-sm text-on-surface-muted overflow-x-auto">{&#34;tool&#34;: &#34;web_search&#34;, &#34;query&#34;: &#34;India current population 2026&#34;}</pre>
+          </div>
+        </details>
+
+        <!-- Step 4 & 5 -->
+        <details open class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-md">
+          <summary class="flex items-center justify-between gap-gutter-sm cursor-pointer list-none">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">STEP 4–5</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">TOOL EXECUTION &amp; RESULT</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Retrieved 1,450,935,791 from search.</span>
+            </div>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">1.12s</span>
+          </summary>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-outline-subtle flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Output</span>
+            <pre class="bg-surface p-gutter-sm rounded font-mono text-mono-sm text-on-surface-muted overflow-x-auto">{&#34;population&#34;: 1450935791, &#34;source&#34;: &#34;worldometers.info&#34;}</pre>
+          </div>
+        </details>
+
+        <!-- Step 6 & 7 -->
+        <details open class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-md">
+          <summary class="flex items-center justify-between gap-gutter-sm cursor-pointer list-none">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">STEP 6–7</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">CALCULATION</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Calculator executed 5% of retrieved figure.</span>
+            </div>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">0.04s</span>
+          </summary>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-outline-subtle flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Input &amp; Output</span>
+            <pre class="bg-surface p-gutter-sm rounded font-mono text-mono-sm text-on-surface-muted overflow-x-auto">{&#34;expr&#34;: &#34;1450935791 * 0.05&#34;, &#34;result&#34;: 72546789.55}</pre>
+          </div>
+        </details>
+
+        <!-- Step 8 -->
+        <details class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-md">
+          <summary class="flex items-center justify-between gap-gutter-sm cursor-pointer list-none">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">STEP 8</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">FINAL RESPONSE</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Agent generated the final answer.</span>
+            </div>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Completed</span>
+          </summary>
+          <div class="mt-gutter-md pt-gutter-sm border-t border-outline-subtle">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">17:28:15.45 · Delivered</span>
+          </div>
+        </details>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Confirmation Dialog for Destructive Actions -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="fixed inset-0 z-50 bg-surface/80 flex items-center justify-center p-gutter-lg">
+    <div class="bg-surface-card border border-outline rounded-xl max-w-md w-full p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 id="confirm-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Confirm Action</h3>
+        <p id="confirm-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Are you sure you want to clear or delete this conversation? This cannot be undone.</p>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button id="confirm-cancel" type="button" class="px-gutter-lg py-gutter-sm rounded bg-surface-elevated border border-outline text-on-surface font-label text-label-lg">Cancel</button>
+        <button id="confirm-proceed" type="button" class="px-gutter-lg py-gutter-sm rounded bg-error text-on-error font-label text-label-lg">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Mobile sidebar
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('mobile-menu-open')?.addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      const closeSidebar = () => {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      };
+      document.getElementById('mobile-menu-close')?.addEventListener('click', closeSidebar);
+      backdrop?.addEventListener('click', closeSidebar);
+
+      // Conversations list
+      let conversations = [
+        { id: 'india-pop', title: 'India population 5% calc', time: '14m' },
+        { id: 'usd-inr', title: 'USD to INR 250 rate', time: '2h' },
+        { id: 'prime-py', title: 'Prime numbers Python', time: '1d' },
+      ];
+      let activeConvId = 'india-pop';
+      let pendingAction = null;
+
+      const convListEl = document.getElementById('conv-list');
+      const convCountEl = document.getElementById('conv-count');
+      const convSearchEl = document.getElementById('conv-search');
+
+      function renderConversations(filter = '') {
+        const filtered = conversations.filter(c => c.title.toLowerCase().includes(filter.toLowerCase()));
+        convCountEl.textContent = String(filtered.length);
+        convListEl.innerHTML = filtered.map(c => `
+          <div class="group flex items-center justify-between gap-gutter-xs px-gutter-sm py-gutter-xs rounded ${c.id === activeConvId ? 'bg-surface-elevated text-on-surface border border-outline-subtle' : 'text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated'}">
+            <button type="button" data-select-conv="${c.id}" class="flex items-center gap-gutter-sm min-w-0 flex-1 text-left">
+              <i data-lucide="message-square" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              <span class="font-body text-body-sm truncate">${c.title}</span>
+            </button>
+            <button type="button" data-delete-conv="${c.id}" aria-label="Delete ${c.title}" class="opacity-0 group-hover:opacity-100 text-on-surface-subtle hover:text-error p-1">
+              <i data-lucide="trash-2" class="w-3 h-3" aria-hidden="true"></i>
+            </button>
+          </div>
+        `).join('');
+        if (window.lucide) lucide.createIcons();
+
+        convListEl.querySelectorAll('[data-select-conv]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeConvId = btn.dataset.selectConv;
+            renderConversations(convSearchEl.value);
+          });
+        });
+        convListEl.querySelectorAll('[data-delete-conv]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openConfirm('Delete Conversation', 'Remove this conversation from history?', () => {
+              conversations = conversations.filter(x => x.id !== btn.dataset.deleteConv);
+              renderConversations(convSearchEl.value);
+            });
+          });
+        });
+      }
+
+      convSearchEl?.addEventListener('input', (e) => renderConversations(e.target.value));
+      renderConversations();
+
+      // State switcher
+      const emptyEl = document.getElementById('chat-empty-state');
+      const threadEl = document.getElementById('chat-thread');
+      const thinkingEl = document.getElementById('chat-thinking-state');
+      const errorEl = document.getElementById('chat-error-state');
+      const stopBtn = document.getElementById('stop-gen-btn');
+      const sendBtn = document.getElementById('send-btn');
+      const statusText = document.getElementById('agent-status-text');
+
+      function setWorkspaceState(state) {
+        document.querySelectorAll('.state-tab').forEach(b => {
+          const active = b.dataset.stateBtn === state;
+          b.className = `state-tab px-gutter-sm py-gutter-xs rounded font-label text-label-sm ${active ? 'bg-primary text-on-primary' : 'text-on-surface-muted hover:text-on-surface'}`;
+        });
+        emptyEl.hidden = state !== 'empty';
+        threadEl.hidden = state === 'empty';
+        thinkingEl.hidden = state !== 'thinking';
+        errorEl.hidden = state !== 'error';
+        stopBtn.hidden = state !== 'thinking';
+        sendBtn.disabled = state === 'thinking';
+        statusText.textContent = state === 'thinking' ? 'Running' : state === 'error' ? 'API Offline' : 'Ready';
+      }
+
+      document.querySelectorAll('.state-tab').forEach(btn => {
+        btn.addEventListener('click', () => setWorkspaceState(btn.dataset.stateBtn));
+      });
+
+      // Suggested prompts
+      const chatInput = document.getElementById('chat-input');
+      document.querySelectorAll('.prompt-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          chatInput.value = chip.dataset.prompt;
+          chatInput.focus();
+        });
+      });
+
+      // Toggle Activity Panel
+      const activityPanel = document.getElementById('activity-panel');
+      document.getElementById('toggle-activity-panel')?.addEventListener('click', (e) => {
+        const isHidden = activityPanel.hidden;
+        activityPanel.hidden = !isHidden;
+        e.currentTarget.setAttribute('aria-expanded', String(isHidden));
+      });
+      document.getElementById('mobile-activity-open')?.addEventListener('click', () => {
+        activityPanel.hidden = false;
+        activityPanel.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Copy response
+      document.getElementById('copy-response-btn')?.addEventListener('click', () => {
+        const text = document.getElementById('ai-response-content')?.innerText || '';
+        navigator.clipboard?.writeText(text).catch(() => {});
+        document.getElementById('copy-label').textContent = 'Copied';
+        setTimeout(() => { document.getElementById('copy-label').textContent = 'Copy'; }, 1500);
+      });
+
+      // New & Clear confirmation
+      const modal = document.getElementById('confirm-modal');
+      function openConfirm(title, desc, onConfirm) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-desc').textContent = desc;
+        pendingAction = onConfirm;
+        modal.hidden = false;
+      }
+      document.getElementById('confirm-cancel')?.addEventListener('click', () => { modal.hidden = true; });
+      document.getElementById('confirm-proceed')?.addEventListener('click', () => {
+        modal.hidden = true;
+        if (pendingAction) pendingAction();
+      });
+
+      document.getElementById('header-clear-chat')?.addEventListener('click', () => {
+        openConfirm('Clear Conversation', 'Clear all messages in the current thread?', () => setWorkspaceState('empty'));
+      });
+      document.getElementById('header-new-chat')?.addEventListener('click', () => setWorkspaceState('empty'));
+      document.getElementById('sidebar-new-chat-btn')?.addEventListener('click', () => setWorkspaceState('empty'));
+
+      // Chat Submit -> attempts real POST /api/chat and falls back to explicit API unavailable state (never fakes AI success)
+      async function submitPrompt() {
+        const msg = chatInput.value.trim();
+        if (!msg) return;
+        setWorkspaceState('thinking');
+        try {
+          const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ conversation_id: activeConvId, message: msg })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          setWorkspaceState('active');
+        } catch (err) {
+          setWorkspaceState('error');
+        }
+      }
+
+      document.getElementById('chat-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitPrompt();
+      });
+      chatInput?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          submitPrompt();
+        }
+      });
+      document.getElementById('error-retry-btn')?.addEventListener('click', submitPrompt);
+      document.getElementById('retry-response-btn')?.addEventListener('click', submitPrompt);
+      stopBtn?.addEventListener('click', () => setWorkspaceState('active'));
+    });
+  </script>
+
+
+</body></html>

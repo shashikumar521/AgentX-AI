@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #080B14;
+  --color-on-surface: #F8FAFC;
+  --color-surface-sidebar: #0D1220;
+  --color-surface-card: #121A2A;
+  --color-surface-elevated: #182235;
+  --color-on-surface-muted: #94A3B8;
+  --color-on-surface-subtle: #8E9FB8;
+  --color-primary: #4F46E5;
+  --color-on-primary: #FFFFFF;
+  --color-primary-accent: #6366F1;
+  --color-secondary-accent: #8B5CF6;
+  --color-primary-container: #1E1B4B;
+  --color-on-primary-container: #E0E7FF;
+  --color-outline: #334155;
+  --color-outline-subtle: #1E293B;
+  --color-success: #22C55E;
+  --color-on-success: #052E16;
+  --color-success-container: #052E16;
+  --color-on-success-container: #86EFAC;
+  --color-warning: #F59E0B;
+  --color-on-warning: #271400;
+  --color-warning-container: #451A03;
+  --color-on-warning-container: #FDE68A;
+  --color-error: #EF4444;
+  --color-on-error: #080B14;
+  --color-error-container: #450A0A;
+  --color-on-error-container: #FCA5A5;
+  --color-running: #38BDF8;
+  --color-on-running: #082F49;
+  --color-running-container: #0C4A6E;
+  --color-on-running-container: #BAE6FD;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Wix Madefor Display", sans-serif;
+  --font-headline: "Wix Madefor Display", sans-serif;
+  --font-title: "Radio Canada Big", sans-serif;
+  --font-body: "Radio Canada Big", sans-serif;
+  --font-label: "Radio Canada Big", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 200ms;
+  --transition-duration-surface-exit: 150ms;
+
+  --transition-timing-function-state-change: ease-out;
+  --transition-timing-function-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --transition-timing-function-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@utility text-display-lg {
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.75px;
+  font-weight: 700;
+}
+
+@utility text-display-lg-mobile {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+@utility text-headline-lg {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+}
+
+@utility text-headline-md {
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: -0.15px;
+  font-weight: 600;
+}
+
+@utility text-title-md {
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+@utility text-body-md {
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+@utility text-body-sm {
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+@utility text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+@utility text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 500;
+}
+
+@utility text-mono-sm {
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+/* Custom scrollbar for dark SaaS feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080B14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

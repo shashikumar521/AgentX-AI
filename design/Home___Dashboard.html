@@ -1,0 +1,674 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home / Dashboard — AgentX AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bcfb6e5101107db4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080B14',
+        'on-surface': '#F8FAFC',
+        'surface-sidebar': '#0D1220',
+        'surface-card': '#121A2A',
+        'surface-elevated': '#182235',
+        'on-surface-muted': '#94A3B8',
+        'on-surface-subtle': '#8E9FB8',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#6366F1',
+        'secondary-accent': '#8B5CF6',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E0E7FF',
+        'outline': '#334155',
+        'outline-subtle': '#1E293B',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#052E16',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271400',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'error': '#EF4444',
+        'on-error': '#080B14',
+        'error-container': '#450A0A',
+        'on-error-container': '#FCA5A5',
+        'running': '#38BDF8',
+        'on-running': '#082F49',
+        'running-container': '#0C4A6E',
+        'on-running-container': '#BAE6FD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen bg-surface text-on-surface flex flex-col lg:flex-row">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-lg py-gutter-md bg-surface-sidebar border-b border-outline-subtle sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="mobile-menu-open" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-elevated text-on-surface border border-outline-subtle">
+          <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-7 h-7 rounded bg-primary flex items-center justify-center text-on-primary">
+            <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">AgentX AI</span>
+        </div>
+      </div>
+      <a href="../agent-workspace/AgentWorkspace.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">
+        <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm">New Chat</span>
+      </a>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-surface/80 z-30 lg:hidden"></div>
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-surface-sidebar border-r border-outline-subtle flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-screen shrink-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="HomeDashboard.html" class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 rounded-md bg-primary flex items-center justify-center text-on-primary shrink-0">
+              <i data-lucide="cpu" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">AgentX AI</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-subtle">Think Beyond. Execute Smarter.</span>
+            </div>
+          </a>
+          <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-muted hover:text-on-surface">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- New Chat CTA -->
+        <!-- COMPONENT: button-with-icon -->
+        <a href="../agent-workspace/AgentWorkspace.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent transition-colors duration-state-change ease-state-change">
+          <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">New Chat</span>
+        </a>
+
+        <!-- Main Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="HomeDashboard.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../agent-workspace/AgentWorkspace.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="bot" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">AI Agent</span>
+          </a>
+          <a href="../tool-explorer/ToolExplorer.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="wrench" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Tools</span>
+          </a>
+          <a href="../execution-history/ExecutionHistory.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="history" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Execution History</span>
+          </a>
+          <a href="../documentation/Documentation.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="book-open" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Documentation</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <!-- Recent Conversations -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-subtle">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Recent Conversations</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle tabular-nums">3</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="../agent-workspace/AgentWorkspace.html?conv=india-pop" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <i data-lucide="message-square" class="w-3.5 h-3.5 shrink-0 text-on-surface-subtle" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">India population 5% calc</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle shrink-0 tabular-nums">14m</span>
+            </a>
+            <a href="../agent-workspace/AgentWorkspace.html?conv=usd-inr" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <i data-lucide="message-square" class="w-3.5 h-3.5 shrink-0 text-on-surface-subtle" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">USD to INR 250 rate</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle shrink-0 tabular-nums">2h</span>
+            </a>
+            <a href="../agent-workspace/AgentWorkspace.html?conv=prime-py" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <i data-lucide="message-square" class="w-3.5 h-3.5 shrink-0 text-on-surface-subtle" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Prime numbers Python</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle shrink-0 tabular-nums">1d</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Profile -->
+      <div class="p-gutter-lg border-t border-outline-subtle">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-9 h-9 rounded-full bg-surface-elevated border border-outline flex items-center justify-center font-label text-label-sm text-on-surface shrink-0">
+              AR
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Aarav Rao</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle truncate">AI Platform Lead</span>
+            </div>
+          </div>
+          <a href="../settings/Settings.html" aria-label="Account settings" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 px-gutter-lg py-gutter-xl lg:px-section lg:py-section">
+      <div class="max-w-6xl mx-auto flex flex-col gap-section">
+
+        <!-- Hero Section -->
+        <section class="bg-surface-card border border-outline-subtle rounded-xl p-gutter-xl lg:p-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-surface-elevated border border-outline">
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">LangGraph + LangChain Autonomous Engine</span>
+              </div>
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+                Your AI Agent. Beyond Conversations.
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty">
+                An intelligent agent that thinks, searches, calculates, and executes tasks using powerful tools.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <!-- COMPONENT: button-primary -->
+                <a href="../agent-workspace/AgentWorkspace.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent transition-colors duration-state-change">
+                  <i data-lucide="play" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg">Start Building</span>
+                </a>
+                <!-- COMPONENT: button-secondary -->
+                <a href="../tool-explorer/ToolExplorer.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-surface-elevated text-on-surface border border-outline font-label text-label-lg hover:border-primary-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent transition-colors duration-state-change">
+                  <i data-lucide="wrench" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg">Explore Tools</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Hero Visual + Interactive Agent Preview -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <div class="rounded-lg overflow-hidden border border-outline-subtle bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0ZKPsstemGY9CtUBagSJ4Nt0n8jb5zgeWBPNNRJxxREHGkaTLjXHLl4hTrtpP_SV9A4u4A9ja7cEiVPWU6zCe_MScEVO7vc8wBX6A4dirxQN1C08Sfia82xcv8DZiDME2sH7Hgg2kwmshjLLJpuB7fQWawxA98cVumxDcSrbvhYWqzL0boYs4fbkj9RDO8LKNFvxTiCf2lat6_COrK-MbUtw7rsxeMaRJ0SZRS2O_0T5EDlOBGm0Xl6Y" alt="AgentX AI autonomous node orchestration network" class="w-full h-44 object-cover" data-stitch-original-src="f0d028861f1743fb===../../images/agentx_hero_node.jpg">
+              </div>
+              <div class="bg-surface border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Interactive Agent Preview</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <button type="button" data-preview-scenario="india" class="preview-scenario-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">India 5%</button>
+                    <button type="button" data-preview-scenario="fx" class="preview-scenario-btn px-gutter-sm py-gutter-xs rounded bg-surface-elevated text-on-surface-muted font-label text-label-sm hover:text-on-surface">USD→INR</button>
+                  </div>
+                </div>
+                <div class="bg-surface-elevated rounded px-gutter-md py-gutter-sm border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                  <span id="preview-prompt-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">&#34;Research India&#39;s population and calculate 5% of it.&#34;</span>
+                  <button id="preview-run-btn" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <i data-lucide="play" class="w-3 h-3" aria-hidden="true"></i>
+                    <span>Run</span>
+                  </button>
+                </div>
+                <div class="flex flex-col gap-gutter-xs" id="hero-preview-steps">
+                  <div class="flex items-center justify-between text-label-sm px-gutter-sm py-gutter-xs rounded bg-surface-card border border-outline-subtle">
+                    <span class="flex items-center gap-gutter-sm text-on-surface">
+                      <i data-lucide="globe" class="w-3.5 h-3.5 text-on-primary-container" aria-hidden="true"></i>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm" id="preview-step1-label">web_search · India population</span>
+                    </span>
+                    <span data-design-text-token="label-sm" class="text-success font-label" id="preview-step1-status">Completed</span>
+                  </div>
+                  <div class="flex items-center justify-between text-label-sm px-gutter-sm py-gutter-xs rounded bg-surface-card border border-outline-subtle">
+                    <span class="flex items-center gap-gutter-sm text-on-surface">
+                      <i data-lucide="calculator" class="w-3.5 h-3.5 text-secondary-accent" aria-hidden="true"></i>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm" id="preview-step2-label">calculator · 1.45B * 0.05</span>
+                    </span>
+                    <span data-design-text-token="label-sm" class="text-success font-label" id="preview-step2-status">Completed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Statistics Section (Honest Placeholder / Unconnected States — Ready for /api/health & /api/executions) -->
+        <section aria-labelledby="stats-heading" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="stats-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">System Overview</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Connects to /api/health &amp; /api/executions</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs bg-surface-card p-gutter-xs rounded-lg border border-outline-subtle" role="group" aria-label="Statistics state preview">
+              <button type="button" data-stats-state="ready" class="stats-state-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">Standby</button>
+              <button type="button" data-stats-state="loading" class="stats-state-btn px-gutter-sm py-gutter-xs rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">Loading</button>
+              <button type="button" data-stats-state="empty" class="stats-state-btn px-gutter-sm py-gutter-xs rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">Empty</button>
+            </div>
+          </div>
+          <div id="stats-ready-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Available Tools</span>
+                <i data-lucide="wrench" class="w-4 h-4 text-on-primary-container" aria-hidden="true"></i>
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">3</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Search · Calc · Python</span>
+              </div>
+            </article>
+
+            <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Completed Tasks</span>
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-on-surface-subtle" aria-hidden="true"></i>
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">0</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Awaiting backend</span>
+              </div>
+            </article>
+
+            <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Total Executions</span>
+                <i data-lucide="activity" class="w-4 h-4 text-on-surface-subtle" aria-hidden="true"></i>
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">0</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Syncs on API connect</span>
+              </div>
+            </article>
+
+            <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Agent Status</span>
+                <i data-lucide="radio" class="w-4 h-4 text-warning" aria-hidden="true"></i>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Standby</span>
+                <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">API Unconnected</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Stats Loading Skeleton State -->
+          <div id="stats-loading-grid" hidden class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <div class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="h-4 w-24 rounded bg-surface-elevated"></div>
+              <div class="h-7 w-16 rounded bg-surface-elevated"></div>
+            </div>
+            <div class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="h-4 w-28 rounded bg-surface-elevated"></div>
+              <div class="h-7 w-16 rounded bg-surface-elevated"></div>
+            </div>
+            <div class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="h-4 w-24 rounded bg-surface-elevated"></div>
+              <div class="h-7 w-16 rounded bg-surface-elevated"></div>
+            </div>
+            <div class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="h-4 w-20 rounded bg-surface-elevated"></div>
+              <div class="h-7 w-24 rounded bg-surface-elevated"></div>
+            </div>
+          </div>
+
+          <!-- Stats Empty State -->
+          <div id="stats-empty-box" hidden class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-surface-elevated border border-outline flex items-center justify-center text-on-surface-muted">
+                <i data-lucide="database" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No telemetry recorded yet</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Run your first agent task to populate execution metrics.</p>
+              </div>
+            </div>
+            <a href="../agent-workspace/AgentWorkspace.html" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">Launch Agent</a>
+          </div>
+        </section>
+
+        <!-- Workflow Explanation Section -->
+        <section aria-labelledby="workflow-heading" class="bg-surface-card border border-outline-subtle rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="workflow-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Autonomous Execution Pipeline</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Every prompt routes through a deterministic LangGraph state machine.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-gutter-md items-stretch">
+            <div class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container">01</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">User Request</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Receives natural language task.</span>
+            </div>
+            <div class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container">02</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Agent Decision</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Evaluates if external tools are needed.</span>
+            </div>
+            <div class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container">03</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tool Selection</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Chooses Search, Calc, or Python.</span>
+            </div>
+            <div class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container">04</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tool Execution</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Runs operation with error recovery.</span>
+            </div>
+            <div class="bg-surface-elevated border border-outline-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">05</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Final Response</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Synthesizes verified answer &amp; logs.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dedicated Multi-Step Workflow Visual Example -->
+        <section aria-labelledby="multistep-heading" class="bg-surface-card border border-outline-subtle rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 id="multistep-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Multi-Step Workflow Walkthrough</h2>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Sample Architecture Trace</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Task: &#34;Find the latest USD to INR exchange rate and calculate the value of 250 USD.&#34;</p>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">6 Steps · 2 Tools</span>
+              <a href="../agent-workspace/AgentWorkspace.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-elevated border border-outline font-label text-label-sm text-on-surface hover:border-primary-accent">
+                <span data-design-text-token="label-sm">Open in Agent</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <div class="bg-surface border border-outline-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">STEP 1</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Completed</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Receive Request</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Parsed target currency (INR) and amount (250 USD).</span>
+            </div>
+
+            <div class="bg-surface border border-outline-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">STEP 2</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">web_search</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Search Exchange Rate</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Query: &#34;latest USD to INR exchange rate&#34;.</span>
+            </div>
+
+            <div class="bg-surface border border-outline-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">STEP 3</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Extracted</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Extract Retrieved Rate</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">Intermediate: 1 USD = 84.82 INR</span>
+            </div>
+
+            <div class="bg-surface border border-outline-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">STEP 4</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-accent">calculator</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dispatch to Calculator</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">Input: 250 * 84.82</span>
+            </div>
+
+            <div class="bg-surface border border-outline-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">STEP 5</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Computed</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Calculate Conversion</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">Output: 21,205.00 INR</span>
+            </div>
+
+            <div class="bg-surface border border-outline-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-subtle">STEP 6</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Delivered</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Final Answer + Source</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">250 USD equals 21,205.00 INR with citation.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Feature Overview (6 Feature Cards) -->
+        <section aria-labelledby="features-heading" class="flex flex-col gap-gutter-lg">
+          <h2 id="features-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Platform Capabilities</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Intelligent Tool Calling</h3>
+                <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="git-branch" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Automatically decides when to answer directly and when to invoke external LangChain tools.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Real-Time Web Search</h3>
+                <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="globe" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Tavily-backed live web retrieval returning verified titles, URLs, and relevant snippets.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Advanced Calculator</h3>
+                <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="calculator" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Deterministic arithmetic and expression evaluation without LLM hallucination.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Python Execution</h3>
+                <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="code-2" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Runs Python programs inside an isolated sandbox with captured stdout, stderr, and timeouts.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Multi-Step Reasoning</h3>
+                <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Chains multiple tools sequentially—feeding search outputs directly into calculation or code.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Execution Transparency</h3>
+                <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="terminal" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Inspect every tool selection, input payload, output result, duration, and error recovery step.</p>
+            </article>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
+
+      function toggleSidebar(open) {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.hidden = !open;
+      }
+
+      if (openBtn) openBtn.addEventListener('click', () => toggleSidebar(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggleSidebar(false));
+      if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
+
+      // Interactive Agent Preview
+      const scenarios = {
+        india: {
+          prompt: '"Research India\'s population and calculate 5% of it."',
+          s1: 'web_search · India population',
+          s2: 'calculator · 1.45B * 0.05'
+        },
+        fx: {
+          prompt: '"Find USD to INR exchange rate and calculate 250 USD."',
+          s1: 'web_search · USD to INR (84.82)',
+          s2: 'calculator · 250 * 84.82 = 21,205'
+        }
+      };
+      const promptEl = document.getElementById('preview-prompt-text');
+      const s1Label = document.getElementById('preview-step1-label');
+      const s2Label = document.getElementById('preview-step2-label');
+      const s1Status = document.getElementById('preview-step1-status');
+      const s2Status = document.getElementById('preview-step2-status');
+
+      document.querySelectorAll('.preview-scenario-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sc = scenarios[btn.dataset.previewScenario];
+          if (!sc) return;
+          document.querySelectorAll('.preview-scenario-btn').forEach(b => {
+            const active = b === btn;
+            b.className = `preview-scenario-btn px-gutter-sm py-gutter-xs rounded font-label text-label-sm ${active ? 'bg-primary text-on-primary' : 'bg-surface-elevated text-on-surface-muted hover:text-on-surface'}`;
+          });
+          promptEl.textContent = sc.prompt;
+          s1Label.textContent = sc.s1;
+          s2Label.textContent = sc.s2;
+          s1Status.textContent = 'Completed';
+          s2Status.textContent = 'Completed';
+        });
+      });
+
+      document.getElementById('preview-run-btn')?.addEventListener('click', () => {
+        s1Status.textContent = 'Running...';
+        s1Status.className = 'text-running font-label';
+        s2Status.textContent = 'Waiting';
+        s2Status.className = 'text-on-surface-muted font-label';
+        setTimeout(() => {
+          s1Status.textContent = 'Completed';
+          s1Status.className = 'text-success font-label';
+          s2Status.textContent = 'Running...';
+          s2Status.className = 'text-running font-label';
+        }, 450);
+        setTimeout(() => {
+          s2Status.textContent = 'Completed';
+          s2Status.className = 'text-success font-label';
+        }, 900);
+      });
+
+      // Stats State Switcher
+      const readyGrid = document.getElementById('stats-ready-grid');
+      const loadingGrid = document.getElementById('stats-loading-grid');
+      const emptyBox = document.getElementById('stats-empty-box');
+      document.querySelectorAll('.stats-state-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const st = btn.dataset.statsState;
+          document.querySelectorAll('.stats-state-btn').forEach(b => {
+            const active = b === btn;
+            b.className = `stats-state-btn px-gutter-sm py-gutter-xs rounded font-label text-label-sm ${active ? 'bg-primary text-on-primary' : 'text-on-surface-muted hover:text-on-surface'}`;
+          });
+          readyGrid.hidden = st !== 'ready';
+          loadingGrid.hidden = st !== 'loading';
+          emptyBox.hidden = st !== 'empty';
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "AgentX AI",
+  "description": "Autonomous AI agent workbench for multi-step reasoning, web search, mathematical calculation, and isolated Python execution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
